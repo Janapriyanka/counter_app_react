@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400;500&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #d8bdbd;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+}
+
+.counter-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.label {
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: #141414;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.display-frame {
+  border: 1px solid #eccfcf;
+  padding: 48px 72px;
+  position: relative;
+  background: #e9d5d5;
+}
+
+.display-frame::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid #1a1a1a;
+}
+
+.corner {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: #edf0c3;
+  border-style: solid;
+}
+
+.corner.tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.corner.tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+.corner.bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+.corner.br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+.count-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 9rem;
+  color: #f0f0f0;
+  text-align: center;
+  transition: all 0.12s ease;
+}
+
+.count-number.zero {
+  color: #232222;
+}
+
+.count-number.bump {
+  transform: scale(1.06);
+  color: #dde1b3;
+}
+
+.message-bar {
+  height: 20px;
+  margin-top: 16px;
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  color: #dee2a4;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.message-bar.visible {
+  opacity: 1;
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: #1a1a1a;
+
+  margin-top: 1px;
+  border: 1px solid #222;
+  border-top: none;
+}
+
+.btn {
+  background: #0f0f0f;
+  border: none;
+  color: #fffdfd;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 18px 0;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:#e9d5d5;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.15s ease;
+}
+
+.btn span {
+  position: relative;
+  z-index: 1;
+}
+
+.btn:hover::after {
+  transform: scaleY(1);
+}
+
+.btn:hover span {
+  color: #0a0a0a;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn.decrement:disabled {
+  opacity: 0.2;
+  cursor: not-allowed;
+}
+
+
+.btn.reset span {
+  color: #df3030;
+  
+}
